@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Miguel
+    con Amor</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', 'Garamond', serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce7f3 0%, #f8d7e8 50%, #f5c2d8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      position: relative;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes softBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes floatingHearts {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-100vh) translateX(80px);
+        opacity: 0;
+      }
+    }
+
+    @keyframes confetti {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+
+      100% {
+        transform: translateY(-100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    .decoration {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .decor-item {
+      position: absolute;
+      font-size: 28px;
+      opacity: 0.15;
+      animation: softBounce 3s ease-in-out infinite;
+    }
+
+    .decor-item:nth-child(1) {
+      top: 50px;
+      left: 50px;
+    }
+
+    .decor-item:nth-child(2) {
+      top: 30%;
+      right: 60px;
+      animation-delay: 0.3s;
+    }
+
+    .decor-item:nth-child(3) {
+      bottom: 100px;
+      left: 30%;
+      animation-delay: 0.6s;
+    }
+
+    .decor-item:nth-child(4) {
+      bottom: 20%;
+      right: 50px;
+      animation-delay: 0.9s;
+    }
+
+    .floating-heart {
+      animation: floatingHearts 3s ease-in forwards;
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .confetti {
+      animation: confetti 2s ease-out forwards;
+      position: fixed;
+      pointer-events: none;
+      z-index: 1000;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .container::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .container::-webkit-scrollbar-track {
+      background: rgba(236, 72, 153, 0.1);
+      border-radius: 10px;
+    }
+
+    .container::-webkit-scrollbar-thumb {
+      background: linear-gradient(to bottom, #f472b6, #ec4899);
+      border-radius: 10px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+      padding: 40px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-out;
+      display: none;
+    }
+
+    .card.active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 600;
+      background: linear-gradient(to right, #db2777, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    h2 {
+      font-size: 32px;
+      font-weight: 600;
+      background: linear-gradient(to right, #db2777, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: #f472b6;
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+    }
+
+    .message {
+      color: #4b5563;
+      font-size: 17px;
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .question-box {
+      background: linear-gradient(135deg, #fce7f3 0%, #f8d7e8 100%);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      border: 2px solid #f5c2d8;
+    }
+
+    .question-box p {
+      font-size: 22px;
+      font-weight: 600;
+      color: #db2777;
+      letter-spacing: 0.3px;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    button {
+      font-weight: 600;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Georgia', serif;
+    }
+
+    .yes-button {
+      background: linear-gradient(to right, #f472b6, #ec4899);
+      color: white;
+      box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.4);
+    }
+
+    .yes-button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 15px 35px -5px rgba(236, 72, 153, 0.5);
+    }
+
+    .no-button {
+      background: #f3e8f0;
+      color: #db2777;
+      position: relative;
+      border: 2px solid #f472b6;
+    }
+
+    .no-button:hover {
+      transform: translate(-120px, -120px);
+    }
+
+    .decoration-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      font-size: 24px;
+      animation: softBounce 3s ease-in-out infinite;
+    }
+
+    /* PERGAMINO STYLES */
+    .parchment-container {
+      background: linear-gradient(135deg, #faf5f0 0%, #f5ede6 100%);
+      border-radius: 12px;
+      padding: 48px 40px;
+      position: relative;
+      box-shadow:
+        inset 0 0 20px rgba(139, 69, 19, 0.1),
+        0 20px 50px -12px rgba(0, 0, 0, 0.15);
+      border: 1px solid rgba(210, 180, 140, 0.3);
+    }
+
+    .parchment-container::before {
+      content: '';
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 16px;
+      background: linear-gradient(to bottom, rgba(139, 69, 19, 0.2), transparent);
+      border-radius: 50%;
+      filter: blur(4px);
+    }
+
+    .parchment-container::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 16px;
+      background: linear-gradient(to top, rgba(139, 69, 19, 0.2), transparent);
+      border-radius: 50%;
+      filter: blur(4px);
+    }
+
+    .letter-content {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .letter-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .letter-header h2 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    .letter-subtitle {
+      color: #f472b6;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 1px;
+    }
+
+    .letter-text {
+      color: #3f4d63;
+      line-height: 1.9;
+      font-size: 15px;
+      margin-bottom: 12px;
+      text-align: justify;
+      font-family: 'Georgia', serif;
+    }
+
+    .letter-date {
+      font-weight: 600;
+      color: #f472b6;
+      font-size: 14px;
+      margin-top: 20px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .divider {
+      border-top: 2px solid #f5c2d8;
+      margin: 20px 0;
+      opacity: 0.6;
+    }
+
+    .letter-conclusion {
+      font-weight: 600;
+      font-size: 16px;
+      color: #db2777;
+      text-align: center;
+      margin: 16px 0;
+      letter-spacing: 0.3px;
+    }
+
+    .letter-signature {
+      font-weight: 600;
+      font-size: 18px;
+      color: #db2777;
+      margin-top: 24px;
+      text-align: center;
+    }
+
+    .signature-decoration {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 20px;
+      margin: 12px 0;
+      animation: softBounce 3s ease-in-out infinite;
+    }
+
+    .back-button {
+      background: linear-gradient(to right, #f472b6, #ec4899);
+      color: white;
+      font-weight: 600;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-size: 15px;
+      border: none;
+      cursor: pointer;
+      margin-top: 24px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 20px -4px rgba(236, 72, 153, 0.3);
+    }
+
+    .back-button:hover {
+      transform: scale(1.08);
+      box-shadow: 0 12px 28px -4px rgba(236, 72, 153, 0.4);
+    }
+
+    .initial-screen {
+      text-align: center;
+    }
+
+    .open-button {
+      background: linear-gradient(to right, #f472b6, #ec4899);
+      color: white;
+      font-weight: 600;
+      padding: 16px 44px;
+      border-radius: 50px;
+      font-size: 18px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 15px 35px -5px rgba(236, 72, 153, 0.4);
+      animation: softBounce 2.5s ease-in-out infinite;
+    }
+
+    .open-button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 20px 45px -5px rgba(236, 72, 153, 0.5);
+    }
+
+    .decoration-bottom-large {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      font-size: 28px;
+      margin-top: 40px;
+      animation: softBounce 3s ease-in-out infinite;
+    }
+
+    .decoration-bottom-large span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .decoration-bottom-large span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .decoration-bottom-large span:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .decoration-bottom-large span:nth-child(5) {
+      animation-delay: 0.8s;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 28px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .card {
+        padding: 28px 20px;
+      }
+
+      .parchment-container {
+        padding: 32px 24px;
+      }
+
+      .button-container {
+        gap: 12px;
+      }
+
+      button {
+        padding: 12px 28px;
+        font-size: 15px;
+      }
+
+      .letter-text {
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .decoration-bottom-large {
+        gap: 12px;
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="decoration">
+    <div class="decor-item">💖</div>
+    <div class="decor-item"></div>
+    <div class="decor-item">💖</div>
+    <div class="decor-item">💖</div>
+  </div>
+
+  <div class="container">
+    <!-- Pantalla Inicial -->
+    <div class="card active initial-screen">
+      <div style="font-size: 64px; margin-bottom: 24px; animation: softBounce 2.5s ease-in-out infinite;">✉️</div>
+      <h1>Tienes un mensaje especial</h1>
+      <p class="subtitle">Para Miguel, de Milu</p>
+      <button class="open-button" onclick="showProposal()">Abrir Carta</button>
+      <div class="decoration-bottom-large">
+        <span>💖
+          💖</span>
+        <span>💖</span>
+        <span>💖</span>
+        <span>💖</span>
+        <span>💖</span>
+      </div>
+    </div>
+
+    <!-- Pantalla de Propuesta -->
+    <div class="card">
+      <div style="font-size: 56px; margin-bottom: 20px; animation: softBounce 2.5s ease-in-out infinite;">💗</div>
+      <h2>¡Hola Miguel!</h2>
+      <p class="subtitle">De parte de Milu</p>
+      <p class="message">Eres la persona más especial en mi vida, perdóname por no poder darte algo en este día...
+        Feliz San Valentín.💗🫶🏻</p>
+      <div class="question-box">
+        <p>¿Quieres ser mi San Valentín?</p>
+      </div>
+      <div class="button-container">
+        <button class="yes-button" onclick="showLetter()">¡Sí!</button>
+        <button class="no-button" id="noBtn" onmouseover="moveButton()">No</button>
+      </div>
+      <div class="decoration-bottom">
+        <span>✨️</span>
+        <span>💖</span>
+        <span>✨️</span>
+      </div>
+    </div>
+
+    <!-- Pantalla de Carta -->
+    <div class="card">
+      <div class="parchment-container">
+        <div class="letter-content">
+          <div class="letter-header">
+            <h2>Para Miguel</h2>
+            <p class="letter-subtitle">Con todo mi amor 🫶🏻💗</p>
+          </div>
+
+          <p class="letter-text">
+            Esto lo escribí hace tiempo, no entendía porque sentía eso ni para quien era pero ahora se que es para tí, hay muchas cosas más que eh escrito pero hoy te enseño esta parte.💗
+          </p>
+
+          <p class="letter-text">
+            "Sentía una ilusión, algo que hacía parar mi corazón, dudaba si era algo real lo que sentía o si solo era una ilusión más, con miedo a esa sensación pero me hacía sentir tan bien, tan especial. Pasando los días aveces pensaba si quizás tú podrías tener el mismo sentimiento, la misma ilusión.
+          </p>
+
+          <p class="letter-text">
+            Cada cosa que veía, cada señal del universo solo me hacía ilucionarme más, como una droga que te hacía sentir en las nubes. Los días van pasando y me gustaría acercarme a ti pero cada vez que lo intento algo pasa o algo me detiene, con miedo, dudando si quizás solo es mi imaginación, si solo es una ilusión falsa.
+          </p>
+
+          <p class="letter-text">
+            Algo que supongo lo voy a descubrir pasando el tiempo. No soy buena esperando pero es lo que debo hacer si quiero ver si este sentimiento es algo real y especial o solo una ilusión falsa."
+          </p>
+
+          <div class="letter-date">— 18/11/2025</div>
+
+          <div class="divider"></div>
+
+          <p class="letter-conclusion">
+            Al final creo que no solo era una ilusión, ¿no crees? jajaj:)
+          </p>
+          <div class="letter-date">Esto que escribí capaz no lo entiendas, para serte más clara me pasaban cosas raras antes de poder encontrarte yo sentía cosas inexplicables de la nada pero era muy lindo ese sentimiento, era como si hubiera encontrado a mi otra mitad, suena muy cursi jajaj, solo se que fue real, yo sabía que esos sentimientos eran por ti incluso antes de conocerte.
+
+          </div>
+
+          <p class="letter-text" style="font- size: 9px;">No pensaba en decirte esto pero me di cuenta que aún tienes ciertas dudas y miedo por eso quiero que sepas que jamás me fijaría en otro hombre que no fueras tú, te voy a ser directa estoy dispuesta a esperarte el tiempo que haga falta si vos me esperas a mi y te prometo con todo mi corazón que serás el primero y él último en mi vida si vos elegis estar conmigo.
+          <p class="letter-conclusion" style="font-size: 18px; margin-top: 24px;">
+            TE QUIERO CON TODA MI ALMA
+          </p>
+          <p class="letter-date" style="font-size: 17px;">
+
+            I love you💗
+          </p>
+          <div class="signature-decoration">
+            <span>💖</span>
+            <span>✨️</span>
+            <span>💖</span>
+          </div>
+
+          <p class="letter-signature">De: De la persona que más te quiere en este mundo Milu🫶🏻💗</p>
+        </div>
+      </div>
+
+      <button class="back-button" onclick="showProposal()">Volver</button>
+    </div>
+  </div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.dropbox.com/scl/fi/fszkz5zy8rb2q2mr82jjg/ssstik.io_1770841553591.mp3?rlkey=kl6innzpx9eem94ey95od7pv0&st=va1u8vuo&dl=1" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let currentCard = 0;
+
+    function showCard(index) {
+      const cards = document.querySelectorAll('.card');
+      cards.forEach((card, i) => {
+        card.classList.remove('active');
+        if (i === index) {
+          card.classList.add('active');
+        }
+      });
+      currentCard = index;
+      document.querySelector('.container').scrollTop = 0;
+    }
+
+    function showProposal() {
+      showCard(1);
+      playMusic();
+    }
+
+    function showLetter() {
+      showCard(2);
+      createConfetti();
+      createFloatingHearts();
+      playMusic();
+    }
+
+    function moveButton() {
+      const btn = document.getElementById('noBtn');
+      const randomX = (Math.random() - 0.5) * 300;
+      const randomY = (Math.random() - 0.5) * 300;
+      btn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    }
+
+    function playMusic() {
+      const audio = document.getElementById('bgMusic');
+      audio.play().catch(err => console.log('Autoplay bloqueado'));
+    }
+
+    function createFloatingHearts() {
+      for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.textContent = '💗';
+          heart.style.left = Math.random() * window.innerWidth + 'px';
+          heart.style.top = window.innerHeight + 'px';
+          heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 3000);
+        }, i * 100);
+      }
+    }
+
+    function createConfetti() {
+      for (let i = 0; i < 30; i++) {
+        setTimeout(() => {
+          const confetti = document.createElement('div');
+          confetti.className = 'confetti';
+          confetti.textContent = Math.random() > 0.5 ? '💗' : '💗';
+          confetti.style.left = Math.random() * window.innerWidth + 'px';
+          confetti.style.top = window.innerHeight / 2 + 'px';
+          confetti.style.fontSize = (Math.random() * 24 + 16) + 'px';
+          document.body.appendChild(confetti);
+          setTimeout(() => confetti.remove(), 2000);
+        }, i * 50);
+      }
+    }
+    // Intentar reproducir música al cargar
+    window.addEventListener('load', () => {
+      playMusic();
+    });
+    // Permitir reproducción con clic
+    document.addEventListener('click', () => {
+      playMusic();
+    });
+  </script>
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
